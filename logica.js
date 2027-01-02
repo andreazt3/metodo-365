@@ -10,8 +10,8 @@ const inizio=(c,w)=>3+c*91+w*7;
 const tema=i=>{const p=dove(i);return p.c<0?0:1+p.c*13+p.w};
 const TIPI=[['Piano',3],['Scrittura',5],['Azione',5],['Attenzione',3],['Persone',5],['Passeggiata',0],['Bilancio',10]];
 const tipo=i=>{const p=dove(i);return p.c<0?['Avvio',5]:p.w==12?['Reset',5]:TIPI[p.g]};
-const PIANO={goal:'',mantra:'',perche:'',giorni:[0,2,3],ora:'',luogo:'',se:'',idee:''};
-const piano=(D,c)=>{for(let k=Math.max(c,0);k>=0;k--)if(D['piano-'+k])return{...PIANO,...D['piano-'+k],...(k<c?{goal:'',ereditato:true}:{})};return{...PIANO}};
+const PIANO={goal:'',azione:'',mantra:'',perche:'',giorni:[0,2,3],ora:'',luogo:'',se:'',idee:''};
+const piano=(D,c)=>{for(let k=Math.max(c,0);k>=0;k--)if(D['piano-'+k])return{...PIANO,...D['piano-'+k],...(k<c?{goal:'',azione:'',ereditato:true}:{})};return{...PIANO}};
 const matt=(D,i)=>{const d=D[key(i)];return d&&d.min>=10?d.min:0};
 const previsto=(D,i)=>{const p=dove(i);return i>=3&&i<365&&p.w<12&&piano(D,p.c).giorni.includes(p.g)};
 // Rientro: primo mattone dopo una sessione prevista e saltata, nello stesso ciclo.
