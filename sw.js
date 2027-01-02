@@ -1,5 +1,5 @@
 // Prima la rete, così gli aggiornamenti arrivano da soli; senza rete, o se è lenta, la copia salvata.
-const C='m365-v1',F=['./','logica.js','sfide.js','figtree.woff2','manifest.webmanifest','icona-180.png','icona-192.png'];
+const C='m365-v2',F=['./','logica.js','sfide.js','figtree.woff2','manifest.webmanifest','icona-180.png','icona-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('m365-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
